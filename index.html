@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adithya Dileep — Graphic Designer</title>
+<meta name="description" content="Portfolio of Adithya Dileep, graphic designer, video editor and Python developer based in Kerala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--line:#ececec;--soft:#f6f5f2;--accent:#ff5a1f;--r:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--ink)}
+section{padding:120px 0}
+h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;margin:18px 0 48px;letter-spacing:-.01em}
+h2 em{color:var(--accent)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:600;letter-spacing:-.02em;font-size:18px}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:34px;font-size:14px}
+.links a{position:relative;color:var(--muted);transition:.2s}
+.links a:hover,.links a.active{color:var(--ink)}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--ink)}
+.menu{display:none;background:none;border:0;font-size:14px;font-weight:500;cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:100px;font-size:14px;font-weight:500;transition:.25s;border:1px solid var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent)}
+.btn.light:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
+.hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(56px,9vw,124px);line-height:.92;letter-spacing:-.02em;margin:22px 0 26px}
+.hero h1 em{color:var(--accent)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:38px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:100px}
+.status i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:var(--r);background:var(--soft);overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
+.badge{position:absolute;left:-22px;bottom:34px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 20px 50px rgba(0,0,0,.08);font-size:13px}
+.badge b{display:block;font-size:22px;font-family:"Instrument Serif",serif;font-weight:400}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 28s linear infinite;font-family:"Instrument Serif",serif;font-size:34px}
+.marquee span{margin:0 28px;color:var(--muted)}
+.marquee span.dot{color:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:80px}
+.about-grid p{font-size:20px;line-height:1.7;margin-bottom:22px}
+.about-grid p.small{font-size:16px;color:var(--muted)}
+.facts{display:grid;gap:0}
+.fact{border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;gap:20px;font-size:15px}
+.fact span{color:var(--muted)}
+
+/* skills */
+.skills{background:var(--soft)}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill{background:#fff;border-radius:var(--r);padding:28px;transition:.3s;border:1px solid transparent}
+.skill:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 20px 40px rgba(0,0,0,.05)}
+.skill .ic{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:46px}
+.skill h3{font-size:18px;font-weight:500;margin-bottom:6px}
+.skill p{font-size:14px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.tools span{border:1px solid #ddd;border-radius:100px;padding:9px 18px;font-size:14px;background:#fff}
+
+/* experience */
+.xp{border-top:1px solid var(--line)}
+.xp-row{display:grid;grid-template-columns:200px 1fr 220px;gap:30px;padding:34px 0;border-bottom:1px solid var(--line);transition:.3s}
+.xp-row:hover{padding-left:12px}
+.xp-row .yr{color:var(--muted);font-size:14px}
+.xp-row h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;line-height:1.1}
+.xp-row p{color:var(--muted);font-size:15px;margin-top:8px}
+.xp-row .loc{text-align:right;font-size:14px;color:var(--muted)}
+.subhead{font-size:14px;font-weight:500;margin:70px 0 0;text-transform:uppercase;letter-spacing:.14em}
+
+/* works */
+.filters{display:flex;gap:8px;margin:-20px 0 40px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:100px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.works{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.work{cursor:pointer;grid-column:span 2;transition:opacity .4s,transform .4s}
+.work.wide{grid-column:span 4}
+.work.hide{display:none}
+.thumb{position:relative;border-radius:var(--r);overflow:hidden;background:var(--soft);aspect-ratio:4/5}
+.work.wide .thumb{aspect-ratio:16/10}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.work:hover .thumb img,.work:hover .thumb video{transform:scale(1.05)}
+.play{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.92);border-radius:100px;padding:5px 12px;font-size:12px;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:baseline;padding:16px 4px 0}
+.meta h3{font-size:17px;font-weight:500}
+.meta span{font-size:13px;color:var(--muted)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:40px}
+.lb.open{display:flex;animation:fade .3s}
+.lb .stage{max-width:min(1200px,92vw);max-height:86vh}
+.lb .stage img,.lb .stage video{max-height:86vh;max-width:100%;border-radius:12px;margin:auto}
+.lb button{position:absolute;top:22px;right:26px;background:none;border:0;color:#fff;font-size:32px;cursor:pointer}
+@keyframes fade{from{opacity:0}}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:28px;margin:0 28px 28px;padding:110px 0}
+.contact .eyebrow{color:#aaa}.contact .eyebrow::before{background:#fff}
+.contact h2{font-size:clamp(48px,8vw,108px)}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px}
+.clinks a{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:22px 0;font-size:18px;transition:.25s}
+.clinks a:hover{padding-left:10px;color:var(--accent)}
+.clinks a span{color:#888;font-size:14px}
+form{display:grid;gap:14px}
+input,textarea{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:14px;padding:16px 18px;color:#fff;font:inherit;font-size:15px;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:130px;resize:vertical}
+.contact .btn.dark{background:#fff;color:var(--ink);border-color:#fff;justify-self:start}
+.contact .btn.dark:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sent{color:#22c55e;font-size:14px;display:none}
+footer{padding:30px 0 40px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:24px 28px;gap:18px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}.menu{display:block}
+  .hero .wrap,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .portrait{max-width:420px}.badge{left:12px}
+  .skill-grid{grid-template-columns:1fr 1fr}
+  .xp-row{grid-template-columns:1fr}.xp-row .loc{text-align:left}
+  .works{grid-template-columns:1fr 1fr}.work,.work.wide{grid-column:span 1}.work.wide .thumb{aspect-ratio:4/5}
+  section{padding:84px 0}.contact{margin:0 12px 12px}
+}
+@media(max-width:560px){.skill-grid,.works{grid-template-columns:1fr}footer .wrap{flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#home" class="logo">Adithya<span>.</span></a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#works">Works</a><a href="#contact">Contact</a>
+    </div>
+    <button class="menu" id="menu" aria-label="Toggle menu">Menu</button>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="status"><i></i>Available for freelance & full-time</span>
+      <h1 class="rv">Adithya<br>Dileep — <em>designer</em><br>&amp; editor.</h1>
+      <p class="lead rv">Graphic designer, video editor and Python developer from Kerala, crafting posters, social campaigns and motion content for brands.</p>
+      <div class="cta rv">
+        <a class="btn dark" href="media/Adithya_Dileep_Resume.pdf" target="_blank" rel="noopener" download>Download Resume ↓</a>
+        <a class="btn light" href="#contact">Contact Me →</a>
+      </div>
+    </div>
+    <div class="portrait rv">
+      <img src="media/profile.jpg" alt="Portrait of Adithya Dileep">
+      <div class="badge"><b>Graphic Designer</b>@ AEC Group, Alappuzha</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Poster Design</span><span class="dot">✦</span><span>Social Media</span><span class="dot">✦</span><span>Video Editing</span><span class="dot">✦</span><span>Branding</span><span class="dot">✦</span><span>Motion Content</span><span class="dot">✦</span><span>Web Development</span><span class="dot">✦</span>
+  <span>Poster Design</span><span class="dot">✦</span><span>Social Media</span><span class="dot">✦</span><span>Video Editing</span><span class="dot">✦</span><span>Branding</span><span class="dot">✦</span><span>Motion Content</span><span class="dot">✦</span><span>Web Development</span><span class="dot">✦</span>
+</div></div>
+
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">About</span>
+    <h2 class="rv">Design that's <em>clear</em>,<br>creative &amp; useful.</h2>
+    <div class="about-grid">
+      <div class="rv">
+        <p>I'm a creative graphic designer who blends visual storytelling with technical skill. I design posters, social media campaigns and promotional videos that help brands look professional and connect with their audience.</p>
+        <p class="small">With a background in Python, SQL and web development, I bring a problem-solving mindset to every project, building things that are both functional and visually appealing. I'm a quick learner with a sharp eye for detail and always exploring new tools and techniques.</p>
+      </div>
+      <div class="facts rv">
+        <div class="fact"><span>Based in</span>Alappuzha, Kerala</div>
+        <div class="fact"><span>Currently</span>Graphic Designer, AEC Group</div>
+        <div class="fact"><span>Education</span>BTech, Mount Zion College of Engg.</div>
+        <div class="fact"><span>Focus</span>Posters · Reels · Branding</div>
+        <div class="fact"><span>Languages</span>English · Malayalam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <span class="eyebrow">Skills</span>
+    <h2 class="rv">What I <em>do</em>.</h2>
+    <div class="skill-grid">
+      <div class="skill rv"><div class="ic">01</div><h3>Poster &amp; Graphic Design</h3><p>Eye-catching posters, ads and creatives for print and digital.</p></div>
+      <div class="skill rv"><div class="ic">02</div><h3>Social Media Content</h3><p>Instagram &amp; Facebook campaigns, carousels and branded templates.</p></div>
+      <div class="skill rv"><div class="ic">03</div><h3>Video Editing &amp; Motion</h3><p>Reels, promos and cinematic ads with music, titles and transitions.</p></div>
+      <div class="skill rv"><div class="ic">04</div><h3>Web Development</h3><p>Python, HTML, CSS, Bootstrap &amp; JavaScript for clean websites.</p></div>
+    </div>
+    <div class="tools rv">
+      <span>Python</span><span>SQL / MySQL</span><span>HTML &amp; CSS</span><span>Bootstrap</span><span>JavaScript</span><span>Git &amp; GitHub</span><span>Content Creation</span><span>Time Management</span><span>Quick Learner</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <span class="eyebrow">Experience</span>
+    <h2 class="rv">Where I've <em>worked</em>.</h2>
+    <div class="xp">
+      <div class="xp-row rv"><div class="yr">Current</div><div><h3>Graphic Designer</h3><p>AEC Group — Poster designer, video editor and video maker for AEC Residency, AEC Studies and Bytes Cafe.</p></div><div class="loc">Alappuzha, Kerala</div></div>
+      <div class="xp-row rv"><div class="yr">Internship</div><div><h3>Full-Stack Python Developer Intern</h3><p>Foximize Technologies — Built practical Python applications and worked with databases and web interfaces.</p></div><div class="loc">Kochi, Kerala</div></div>
+    </div>
+    <p class="subhead rv">Education &amp; Courses</p>
+    <div class="xp">
+      <div class="xp-row rv"><div class="yr">Degree</div><div><h3>BTech</h3><p>Mount Zion College of Engineering</p></div><div class="loc">Pathanamthitta</div></div>
+      <div class="xp-row rv"><div class="yr">Course</div><div><h3>Python Full-Stack Development</h3><p>Foximize Technologies</p></div><div class="loc">Kochi</div></div>
+      <div class="xp-row rv"><div class="yr">School</div><div><h3>Plus Two &amp; SSLC</h3><p>DBHSS Cheriyanadu · MMARS</p></div><div class="loc">Chengannur</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <span class="eyebrow">Selected Works</span>
+    <h2 class="rv">Recent <em>projects</em>.</h2>
+    <div class="filters rv">
+      <button class="on" data-f="all">All</button><button data-f="video">Video</button><button data-f="poster">Posters</button>
+    </div>
+    <div class="works">
+      <article class="work wide rv" data-type="video" data-src="media/promo.mp4">
+        <div class="thumb"><img src="media/promo.jpg" alt="AEC Residency promo video"><span class="tag">Video · 4K</span><span class="play">▶</span></div>
+        <div class="meta"><h3>AEC Residency — Brand Promo</h3><span>Hospitality</span></div>
+      </article>
+      <article class="work rv" data-type="video" data-src="media/reel.mp4">
+        <div class="thumb"><video src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline preload="none"></video><span class="tag">Instagram Reel</span><span class="play">▶</span></div>
+        <div class="meta"><h3>AEC Residency — Reel</h3><span>Social</span></div>
+      </article>
+      <article class="work rv" data-type="poster" data-src="media/room.jpg">
+        <div class="thumb"><img src="media/room.jpg" alt="Golden Mornings poster" loading="lazy"><span class="tag">Poster</span></div>
+        <div class="meta"><h3>Golden Mornings</h3><span>AEC Residency</span></div>
+      </article>
+      <article class="work wide rv" data-type="video" data-src="media/cafe.mp4">
+        <div class="thumb"><img src="media/cafe.jpg" alt="Bytes Cafe promo video" loading="lazy"><span class="tag">Video · 4K</span><span class="play">▶</span></div>
+        <div class="meta"><h3>Bytes Cafe — Promo</h3><span>Food &amp; Beverage</span></div>
+      </article>
+      <article class="work rv" data-type="poster" data-src="media/slovenia.jpg">
+        <div class="thumb"><img src="media/slovenia.jpg" alt="Study in Slovenia poster" loading="lazy"><span class="tag">Poster</span></div>
+        <div class="meta"><h3>Study in Slovenia</h3><span>AEC Studies</span></div>
+      </article>
+      <article class="work rv" data-type="poster" data-src="media/mensday.jpg">
+        <div class="thumb"><img src="media/mensday.jpg" alt="International Men's Day poster" loading="lazy"><span class="tag">Poster</span></div>
+        <div class="meta"><h3>Men's Day × Slovenia</h3><span>AEC Studies</span></div>
+      </article>
+      <article class="work wide rv" data-type="video" data-src="media/study.mp4">
+        <div class="thumb"><img src="media/study.jpg" alt="AEC Studies study abroad video" loading="lazy"><span class="tag">Video · 4K</span><span class="play">▶</span></div>
+        <div class="meta"><h3>AEC Studies — Study Abroad</h3><span>Education</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2 class="rv">Let's work<br><em>together</em>.</h2>
+    <div class="contact-grid">
+      <div class="clinks rv">
+        <a href="mailto:adithyadileep3105@gmail.com">adithyadileep3105@gmail.com <span>Email ↗</span></a>
+        <a href="tel:+916238537023">+91 62385 37023 <span>Phone ↗</span></a>
+        <a href="https://linkedin.com/in/adithya-dileep-3186a03a1" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a href="https://github.com/adithyadileep2004" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+      </div>
+      <form id="form" class="rv">
+        <input name="name" placeholder="Your name" required>
+        <input name="email" type="email" placeholder="Your email" required>
+        <textarea name="msg" placeholder="Tell me about your project" required></textarea>
+        <button class="btn dark" type="submit">Send Message →</button>
+        <p class="sent" id="sent">Opening your email app. If nothing opens, email adithyadileep3105@gmail.com directly.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Adithya Dileep</span><span>Designed &amp; built with care in Kerala</span></div></footer>
+
+<div class="lb" id="lb"><button aria-label="Close">×</button><div class="stage" id="stage"></div></div>
+
+<script>
+// nav state
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20));
+const links=document.getElementById('links');
+document.getElementById('menu').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+// active section link
+const secs=[...document.querySelectorAll('section[id]')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+
+// hover preview for reel
+document.querySelectorAll('.work video').forEach(v=>{const w=v.closest('.work');w.onmouseenter=()=>v.play().catch(()=>{});w.onmouseleave=()=>v.pause()});
+
+// filters
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',b.dataset.f!=='all'&&w.dataset.type!==b.dataset.f));
+});
+
+// lightbox
+const lb=document.getElementById('lb'),stage=document.getElementById('stage');
+document.querySelectorAll('.work').forEach(w=>w.onclick=()=>{
+  const s=w.dataset.src;
+  stage.innerHTML=w.dataset.type==='video'?`<video src="${s}" controls autoplay playsinline></video>`:`<img src="${s}" alt="">`;
+  lb.classList.add('open');document.body.style.overflow='hidden';
+});
+const close=()=>{lb.classList.remove('open');stage.innerHTML='';document.body.style.overflow=''};
+lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+// contact form -> mailto
+document.getElementById('form').onsubmit=e=>{
+  e.preventDefault();const f=e.target;
+  const body=encodeURIComponent(`${f.msg.value}\n\n— ${f.name.value} (${f.email.value})`);
+  document.getElementById('sent').style.display='block';
+  location.href=`mailto:adithyadileep3105@gmail.com?subject=${encodeURIComponent('Project enquiry from '+f.name.value)}&body=${body}`;
+};
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
